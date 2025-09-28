@@ -1,15 +1,22 @@
 # Dependencies
 node_modules/
+**/node_modules/
 
 # Build outputs
 /build
 /dist
+**/build/
+**/dist/
 
 # Logs
 *.log
 
 # Environment variables
 .env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
 # IDE files
 .vscode/
@@ -22,7 +29,31 @@ Thumbs.db
 # Frontend build
 frontend/build/
 frontend/node_modules/
+melodypass-frontend/node_modules/
+melodypass-frontend/dist/
+melodypass-frontend/build/
 
 # Backend build
 backend/dist/
 backend/node_modules/
+backend/.env
+
+# Database
+*.db
+*.sqlite
+
+# Coverage
+coverage/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Package lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# IDE specific files
+*.swp
+*.swo
