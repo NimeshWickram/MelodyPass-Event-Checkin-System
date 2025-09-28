@@ -5,23 +5,23 @@ import { SeedService } from './services/seed.service';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  
-  // Enable CORS
+
+  // Enable CORS to allow requests from the frontend
   app.enableCors({
-    origin: 'http://localhost:3000',
+    origin: ['http://localhost:3000', 'http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175', 'http://localhost:5176'],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });
-  
+
   // Enable validation
   app.useGlobalPipes(new ValidationPipe());
-  
+
   await app.listen(3001);
-  
-  // Seed data after app starts
+
+  // Force reseed data after app starts
   const seedService = app.get(SeedService);
-  await seedService.seedTickets();
-  
+  await seedService.reseedTickets();
+
   console.log('Application is running on: http://localhost:3001');
 }
 bootstrap();
